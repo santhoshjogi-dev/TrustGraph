@@ -1,0 +1,29 @@
+[
+  {
+    "record_id": "CRM-1001",
+    "company_name": "Kite Aeronautics",
+    "address": "Hangar 3, Jakkur Aerodrome, Bangalore 560064",
+    "phone": "+91 98111 22333",
+    "tax_id": "29AABCK3333R1Z4",
+    "email": "fly@kiteaero.in",
+    "website": "kiteaero.in"
+  },
+  {
+    "record_id": "CRM-1002",
+    "company_name": "Atlas Ceramics",
+    "address": "22 Industrial Area, Morbi 363642",
+    "phone": "98250 76543",
+    "tax_id": "24AABCA8888D1ZK",
+    "email": "sales@atlasceramics.in",
+    "website": "https://atlasceramics.in"
+  },
+  {
+    "record_id": "CRM-1003",
+    "company_name": "Galaxy Enterprises",
+    "address": "12 Park Street, Mumbai 400001",
+    "phone": "98200 12345",
+    "tax_id": "27AABCG1234H1Z9",
+    "email": "info@galaxyenterprises.in",
+    "website": "galaxyenterprises.in"
+  }
+]

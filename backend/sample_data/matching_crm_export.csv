@@ -1,0 +1,10 @@
+company_name,address,phone,tax_id,email,website
+Acme Industrial Pvt Ltd,"No. 12, MG Road, Bangalore - 560001",+91 98765 43210,29ABCDE1234F1Z5,sales@acme-industrial.com,https://www.acme-industrial.com
+Nimbus Supplies,"3 Linking Road, Mumbai 400050",98200 55555,27AABCN5678J1ZW,orders@nimbussupplies.in,nimbussupplies.in
+TechNova Solutions Private Limited,"Plot 42, Hitech City Road, Hyderabad 500081",+91 90000 12345,36AADCT1234M1Z8,contact@technova.io,https://technova.io
+Zenith Metals Pvt Ltd,"8 Peenya Industrial Area, Bangalore 560058",+91 80 2839 4410,29AACZM1234P1Z9,sales@zenithmetals.in,zenithmetals.in
+Galaxy Enterprises,"12 Park Street, Mumbai 400001",98200 12345,27AABCG1234H1Z9,info@galaxyenterprises.in,galaxyenterprises.in
+Kite Aeronautics,"Hangar 3, Jakkur Aerodrome, Bangalore 560064",+91 98111 22333,29AABCK3333R1Z4,fly@kiteaero.in,kiteaero.in
+Sunrise Foods,,,,hello@sunrisefoods.in,
+Bluepeak Logistics,"14 Nelamangala Industrial Area, Bangalore 562123",+91 98452 22222,29AABCB8888L1Z7,ops@bluepeak.in,https://www.bluepeak.in
+Halcyon Labs,,,,,

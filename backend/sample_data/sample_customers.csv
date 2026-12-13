@@ -1,0 +1,6 @@
+company_name,address,phone,tax_id,email,website,account_owner,notes
+Acme Industrial Pvt Ltd,"No. 12, MG Road, Bangalore - 560001",+91 98765 43210,29ABCDE1234F1Z5,sales@acme-industrial.com,https://www.acme-industrial.com,Priya Sharma,Key account - South zone
+Sundar Traders & Co,"22/4 Residency Road, Bangalore 560025",080-4123-4567,29AACCS1234K1Z2,info@sundartraders.in,sundartraders.in,Rahul Verma,Distributor
+TechNova Solutions Private Limited,"Plot 42, Hitech City Road, Hyderabad 500081",+91 90000 12345,36AADCT1234M1Z8,contact@technova.io,https://technova.io/products,Priya Sharma,SaaS vendor
+Metro Hardware LLP,"5th Cross, Sampige Road, Malleshwaram, Bangalore 560003",98450 12345,29AAGFM1234N1ZP,purchase@metrohardware.co.in,www.metrohardware.co.in,Aisha Khan,Retail chain
+Oceanic Exports Ltd.,"Unit 7, SN Complex, Chennai - 600002",+91 44 2531 7788,33AAECO1234P1ZQ,exports@oceanic.co,oceanic.co,Rahul Verma,Export house

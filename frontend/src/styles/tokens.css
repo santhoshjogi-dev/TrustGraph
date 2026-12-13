@@ -1,0 +1,198 @@
+/* ====================================================================
+   TrustGraph design tokens — the single source of visual truth.
+   Semantic tokens only: components never hardcode colors.
+   Theme switching happens via [data-theme="light" | "dark"] on <html>,
+   applied by src/hooks/theme.tsx (persisted, updates system preference).
+   ==================================================================== */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Workspace surfaces */
+  --bg: #f4f7fc;
+  --surface: #ffffff;
+  --surface-2: #edf3fa;
+  --surface-3: #e4edf7;
+  --surface-inset: #f8fafd;
+  --scrim: rgba(16, 35, 59, 0.55);
+
+  /* Navigation (deep navy in both themes) */
+  --sidebar: #10243d;
+  --sidebar-grad-a: #132b47;
+  --sidebar-grad-b: #0d1f36;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-text: #b9c8de;
+  --sidebar-text-strong: #f1f6fc;
+  --sidebar-text-muted: #7e93b4;
+  --sidebar-hover: rgba(255, 255, 255, 0.06);
+  --sidebar-active: rgba(59, 130, 246, 0.18);
+  --sidebar-active-edge: #3b82f6;
+
+  /* Text */
+  --text: #14233b;
+  --text-secondary: #33455f;
+  --text-muted: #64748b;
+  --text-faint: #8fa0b5;
+  --text-invert: #ffffff;
+
+  /* Borders */
+  --border: #dfe7f1;
+  --border-strong: #c7d4e4;
+  --border-sidebar: rgba(255, 255, 255, 0.08);
+
+  /* Brand + accents */
+  --primary: #2563eb;
+  --primary-strong: #1d4ed8;
+  --primary-soft: #e7eefc;
+  --primary-ring: rgba(37, 99, 235, 0.28);
+  --teal: #0d9488;
+  --teal-strong: #0f766e;
+  --teal-soft: #dcf1ee;
+  --success: #059669;
+  --success-strong: #047857;
+  --success-soft: #e3f5ec;
+  --warning: #d97706;
+  --warning-strong: #b45309;
+  --warning-soft: #fdf2e2;
+  --danger: #dc2626;
+  --danger-strong: #b91c1c;
+  --danger-soft: #fbebeb;
+  --purple: #7c3aed;
+  --purple-soft: #efeafa;
+  --cyan: #0891b2;
+  --cyan-soft: #dcf2f8;
+  --indigo: #4f46e5;
+  --indigo-soft: #e9ebfc;
+
+  /* Charts + data-viz */
+  --chart-1: #2563eb;
+  --chart-2: #0d9488;
+  --chart-3: #7c3aed;
+  --chart-4: #d97706;
+  --chart-5: #64748b;
+  --chart-6: #0891b2;
+  --chart-grid: #e6edf6;
+  --chart-surface: #ffffff;
+  --globe-bg: #0e2240;
+  --globe-glow: rgba(45, 212, 191, 0.16);
+
+  /* Shape + elevation */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --shadow-xs: 0 1px 2px rgba(16, 35, 59, 0.05);
+  --shadow-sm: 0 1px 2px rgba(16, 35, 59, 0.06), 0 1px 3px rgba(16, 35, 59, 0.05);
+  --shadow: 0 1px 2px rgba(16, 35, 59, 0.05), 0 4px 12px rgba(16, 35, 59, 0.06);
+  --shadow-lg: 0 4px 10px rgba(16, 35, 59, 0.07), 0 16px 36px rgba(16, 35, 59, 0.12);
+  --shadow-pop: 0 12px 40px rgba(10, 23, 48, 0.22);
+
+  /* Type */
+  --font:
+    "Inter Variable", "Inter", -apple-system, "Segoe UI", system-ui, Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --mono:
+    "JetBrains Mono", ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas,
+    "Liberation Mono", monospace;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Workspace surfaces — midnight navy, slightly translucent ("glass") */
+  --bg: #0a0f1e;
+  --surface: rgba(17, 27, 47, 0.82);
+  --surface-2: rgba(24, 35, 58, 0.85);
+  --surface-3: rgba(33, 46, 72, 0.92);
+  --surface-inset: rgba(9, 15, 29, 0.65);
+  --scrim: rgba(3, 7, 16, 0.74);
+
+  /* Ambient lighting (reference: teal glow top-right, purple glow bottom-left) */
+  --glow-teal: rgba(13, 134, 133, 0.42);
+  --glow-teal-soft: rgba(12, 108, 116, 0.26);
+  --glow-purple: rgba(109, 52, 178, 0.4);
+
+  /* Navigation */
+  --sidebar: #0b1220;
+  --sidebar-grad-a: #0e1628;
+  --sidebar-grad-b: #090e1b;
+  --sidebar-border: rgba(148, 170, 205, 0.09);
+  --sidebar-text: #a5b6cf;
+  --sidebar-text-strong: #eef4fb;
+  --sidebar-text-muted: #63789b;
+  --sidebar-hover: rgba(148, 197, 218, 0.07);
+  --sidebar-active: rgba(45, 212, 191, 0.13);
+  --sidebar-active-edge: #2dd4bf;
+
+  /* Text */
+  --text: #f2f6fc;
+  --text-secondary: #c6d2e3;
+  --text-muted: #94a5bd;
+  --text-faint: #66799a;
+  --text-invert: #ffffff;
+
+  /* Borders */
+  --border: rgba(150, 173, 208, 0.14);
+  --border-strong: rgba(150, 173, 208, 0.26);
+  --border-sidebar: rgba(148, 170, 205, 0.09);
+
+  /* Brand + accents — teal-led, matching the reference lighting */
+  --primary: #14b8a6;
+  --primary-strong: #0d9488;
+  --primary-soft: rgba(20, 184, 166, 0.15);
+  --primary-ring: rgba(45, 212, 191, 0.32);
+  --teal: #2dd4bf;
+  --teal-strong: #5eead4;
+  --teal-soft: rgba(45, 212, 191, 0.14);
+  --success: #34d399;
+  --success-strong: #6ee7b7;
+  --success-soft: rgba(52, 211, 153, 0.14);
+  --warning: #fbbf24;
+  --warning-strong: #fcd34d;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --danger: #f87171;
+  --danger-strong: #fca5a5;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --purple: #a78bfa;
+  --purple-soft: rgba(167, 139, 250, 0.16);
+  --cyan: #22d3ee;
+  --cyan-soft: rgba(34, 211, 238, 0.14);
+  --indigo: #818cf8;
+  --indigo-soft: rgba(129, 140, 248, 0.16);
+
+  /* Charts + data-viz */
+  --chart-1: #2dd4bf;
+  --chart-2: #22d3ee;
+  --chart-3: #8b7cf8;
+  --chart-4: #fbbf24;
+  --chart-5: #7d90ab;
+  --chart-6: #f97316;
+  --chart-grid: rgba(148, 173, 208, 0.13);
+  --chart-surface: rgba(17, 27, 47, 0.82);
+  --globe-bg: #0d1f3c;
+  --globe-glow: rgba(45, 212, 191, 0.14);
+
+  /* Shape + elevation */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.4), 0 18px 44px rgba(0, 0, 0, 0.5);
+  --shadow-pop: 0 16px 48px rgba(0, 0, 0, 0.55);
+}
+
+/* Shared, theme-independent tokens */
+:root {
+  --sidebar-width: 240px;
+  --sidebar-collapsed: 72px;
+  --topbar-height: 56px;
+
+  --transition-fast: 140ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Score semantics shared by charts, badges and rings */
+  --score-high: var(--success);
+  --score-mid: var(--warning);
+  --score-low: var(--chart-5);
+}
