@@ -25,11 +25,15 @@ os.environ["TRUSTGRAPH_DATA_DIR"] = str(TEST_DATA_DIR)
 
 TEST_DB_PATH = TEST_DATA_DIR / "trustgraph.db"
 TEST_DATA_DIR.mkdir(parents=True, exist_ok=True)
-if TEST_DB_PATH.exists():
-    try:
-        TEST_DB_PATH.unlink()
-    except PermissionError:  # pragma: no cover - Windows file-lock edge case
-        pass
+# Remove the database file plus any WAL/SHM sidecar files left by a previous
+# run (the engine enables WAL journal mode on every connection).
+for suffix in ("", "-wal", "-shm"):
+    sidecar = Path(str(TEST_DB_PATH) + suffix)
+    if sidecar.exists():
+        try:
+            sidecar.unlink()
+        except PermissionError:  # pragma: no cover - Windows file-lock edge case
+            pass
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402

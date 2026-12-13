@@ -9,6 +9,7 @@ import { useState } from "react";
 import type { CSSProperties } from "react";
 import { listAuditEvents } from "../api/services";
 import { useApi } from "../hooks/useApi";
+import { useDebouncedValue } from "../hooks/useDebouncedValue";
 import {
   AuditActionBadge,
   Badge,
@@ -75,6 +76,8 @@ export function AuditPage() {
   const [search, setSearch] = useState("");
   const [offset, setOffset] = useState(0);
   const [expanded, setExpanded] = useState<number | null>(null);
+  // Debounce the free-text query so typing fires one request, not one per keystroke.
+  const debouncedSearch = useDebouncedValue(search);
 
   const events = useApi(
     () =>
@@ -83,9 +86,9 @@ export function AuditPage() {
         offset,
         entity_type: entityType || undefined,
         action: action || undefined,
-        q: search || undefined,
+        q: debouncedSearch || undefined,
       }),
-    [offset, entityType, action, search],
+    [offset, entityType, action, debouncedSearch],
   );
 
   return (

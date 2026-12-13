@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { listProfiles } from "../api/services";
 import { useApi } from "../hooks/useApi";
+import { useDebouncedValue } from "../hooks/useDebouncedValue";
 import {
   Badge,
   Card,
@@ -26,10 +27,12 @@ export function ProfileListPage() {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("active");
   const [offset, setOffset] = useState(0);
+  // Debounce the query term so typing fires one request, not one per keystroke.
+  const debouncedSearch = useDebouncedValue(search);
 
   const profiles = useApi(
-    () => listProfiles({ limit: PAGE_SIZE, offset, status, q: search || undefined }),
-    [offset, status, search],
+    () => listProfiles({ limit: PAGE_SIZE, offset, status, q: debouncedSearch || undefined }),
+    [offset, status, debouncedSearch],
   );
 
   return (

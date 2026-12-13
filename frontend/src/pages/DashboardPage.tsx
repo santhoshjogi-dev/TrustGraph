@@ -30,6 +30,7 @@ import {
   MetricCard,
   SkeletonPage,
 } from "../components/ui/primitives";
+import { Link } from "react-router-dom";
 import {
   IconCheckCircle,
   IconDatabase,
@@ -239,9 +240,9 @@ export function DashboardPage() {
             title="No data yet"
             hint="Import the sample CRM/ERP CSV files from backend/sample_data on the Data Sources page, run matching, and every tile above fills with real numbers."
             action={
-              <a href="/data-sources" className="btn btn-primary">
+              <Link to="/data-sources" className="btn btn-primary">
                 Import your first file
-              </a>
+              </Link>
             }
           />
         </Card>

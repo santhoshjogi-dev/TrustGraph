@@ -178,7 +178,8 @@ function buildFlowGraph(
         id: edge.id,
         source: edge.source,
         target: edge.target,
-        style: { stroke: dimmed ? palette.border : palette.border, width: 1.5, opacity: dimmed ? 0.25 : 0.9 },
+        // Dimming is handled by opacity below; the stroke stays the border color.
+        style: { stroke: palette.border, width: 1.5, opacity: dimmed ? 0.25 : 0.9 },
         label: "member of",
         labelShowBg: true,
         labelBgStyle: { fill: palette.surface, fillOpacity: dimmed ? 0.4 : 0.92 },

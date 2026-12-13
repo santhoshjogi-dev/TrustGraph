@@ -170,7 +170,8 @@ export function CandidateDetailPanel({ candidateId }: { candidateId: number }) {
                       ) : evidence ? (
                         <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
                           <span style={{ color: scoreColor(evidence.similarity_score), fontWeight: 650 }}>
-                            {formatScore(evidence.similarity_score)} ({evidence.method})
+                            {formatScore(evidence.similarity_score)}
+                            {evidence.method ? ` (${evidence.method})` : ""}
                           </span>
                           <div className="score-bar" style={{ minWidth: 90, maxWidth: 130 }}>
                             <div

@@ -46,6 +46,37 @@ type SortKey = "score" | "band" | "decision" | "created";
 const BAND_ORDER: Record<string, number> = { auto_match: 0, review: 1, keep_separate: 2 };
 const DECISION_ORDER: Record<string, number> = { pending: 0, auto_merged: 1, rejected: 2, review: 3 };
 
+/** Sortable table header (module scope so its element type stays stable
+ * across renders; state comes in via props). */
+function SortHeader({
+  label,
+  sortKey,
+  active,
+  dir,
+  onToggle,
+}: {
+  label: string;
+  sortKey: SortKey;
+  active: boolean;
+  dir: "asc" | "desc";
+  onToggle: (key: SortKey) => void;
+}) {
+  return (
+    <button className="th-sort" onClick={() => onToggle(sortKey)} aria-label={`Sort by ${label}`}>
+      {label}
+      {active ? (
+        <span style={{ display: "inline-flex", transform: dir === "asc" ? "rotate(180deg)" : undefined }}>
+          <IconChevronDown size={11} />
+        </span>
+      ) : (
+        <span style={{ display: "inline-flex", opacity: 0.5 }}>
+          <IconSort size={11} />
+        </span>
+      )}
+    </button>
+  );
+}
+
 export function MatchingPage() {
   const [filters, setFilters] = useState<{ band?: string; decision_status?: string; batch?: string }>({});
   const [offset, setOffset] = useState(0);
@@ -112,23 +143,17 @@ export function MatchingPage() {
     );
   }
 
-  function SortHeader({ label, sortKey }: { label: string; sortKey: SortKey }) {
-    const active = sort.key === sortKey;
-    return (
-      <button className="th-sort" onClick={() => toggleSort(sortKey)} aria-label={`Sort by ${label}`}>
-        {label}
-        {active ? (
-          <span style={{ display: "inline-flex", transform: sort.dir === "asc" ? "rotate(180deg)" : undefined }}>
-            <IconChevronDown size={11} />
-          </span>
-        ) : (
-          <span style={{ display: "inline-flex", opacity: 0.5 }}>
-            <IconSort size={11} />
-          </span>
-        )}
-      </button>
-    );
-  }
+  // Hoisted to module scope as <SortHeader>: a component type re-created
+  // inside render unmounts/remounts every header button on each state change.
+  const sortHeader = (label: string, sortKey: SortKey) => (
+    <SortHeader
+      label={label}
+      sortKey={sortKey}
+      active={sort.key === sortKey}
+      dir={sort.dir}
+      onToggle={toggleSort}
+    />
+  );
 
   const activeFilters = filters.band || filters.decision_status || filters.batch;
 
@@ -315,19 +340,19 @@ export function MatchingPage() {
                 <thead>
                   <tr>
                     <th style={{ width: 170 }}>
-                      <SortHeader label="Score" sortKey="score" />
+                      {sortHeader("Score", "score")}
                     </th>
                     <th>
-                      <SortHeader label="Band" sortKey="band" />
+                      {sortHeader("Band", "band")}
                     </th>
                     <th>Customer A</th>
                     <th>Customer B</th>
                     <th>Safety flags</th>
                     <th>
-                      <SortHeader label="Decision" sortKey="decision" />
+                      {sortHeader("Decision", "decision")}
                     </th>
                     <th>
-                      <SortHeader label="Detected" sortKey="created" />
+                      {sortHeader("Detected", "created")}
                     </th>
                   </tr>
                 </thead>

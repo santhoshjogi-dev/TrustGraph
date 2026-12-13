@@ -37,7 +37,14 @@ type DetailTab = "overview" | "provenance" | "history";
 export function ProfileDetailPage() {
   const { id } = useParams();
   const profileId = Number(id);
-  const profile = useApi(() => getProfile(profileId), [profileId]);
+  // Guard inside the fetcher: a NaN id must not dispatch an API call at all
+  // (the backend would answer 422); it surfaces as a local error instead.
+  const profile = useApi(() => {
+    if (Number.isNaN(profileId)) {
+      return Promise.reject(new Error("Invalid profile id."));
+    }
+    return getProfile(profileId);
+  }, [profileId]);
   const [tab, setTab] = useState<DetailTab>("overview");
 
   if (Number.isNaN(profileId)) return <ErrorState error={{ code: "BAD_REQUEST", message: "Invalid profile id." }} />;

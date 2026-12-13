@@ -81,6 +81,10 @@ function ImportWizard() {
   const [error, setError] = useState<ApiError | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  // Monotonic sequence number: only the most recent preview request may
+  // apply its result, so picking file B then A cannot leave A's data
+  // displayed under B's chip (out-of-order responses).
+  const previewSeq = useRef(0);
   const config = useApi(getConfig, []);
 
   const history = useApi(() => listBatches(50), []);
@@ -97,16 +101,19 @@ function ImportWizard() {
   }
 
   async function runPreview(target: File) {
+    const seq = ++previewSeq.current;
     setBusy(true);
     setError(null);
     try {
       const data = await previewImport(target);
+      if (seq !== previewSeq.current) return; // a newer pick superseded this request
       setPreview(data);
     } catch (err) {
+      if (seq !== previewSeq.current) return;
       setError(err instanceof ApiError ? err : new ApiError(0, "UNKNOWN_ERROR", String(err), {}));
       setStep("choose");
     } finally {
-      setBusy(false);
+      if (seq === previewSeq.current) setBusy(false);
     }
   }
 
@@ -387,12 +394,19 @@ function ImportHistory() {
   const [records, setRecords] = useState<RecordsData | null>(null);
   const [errors, setErrors] = useState<ErrorsData | null>(null);
   const [detailBusy, setDetailBusy] = useState(false);
+  // Mirrors `expanded` so the async toggleRow can verify, after its awaits,
+  // that the row it loaded is still the one the user has open. Without this
+  // guard, a slow response for row A can land after row B was opened and
+  // overwrite B's records/errors.
+  const expandedRef = useRef<string | null>(null);
 
   async function toggleRow(batch: BatchSummary) {
-    if (expanded === batch.batch_identifier) {
+    if (expandedRef.current === batch.batch_identifier) {
+      expandedRef.current = null;
       setExpanded(null);
       return;
     }
+    expandedRef.current = batch.batch_identifier;
     setExpanded(batch.batch_identifier);
     setRecords(null);
     setErrors(null);
@@ -402,12 +416,14 @@ function ImportHistory() {
         getBatchRecords(batch.batch_identifier, 20),
         getBatchErrors(batch.batch_identifier, 20),
       ]);
+      if (expandedRef.current !== batch.batch_identifier) return; // user moved on
       setRecords(rec);
       setErrors(err);
     } catch (err) {
+      if (expandedRef.current !== batch.batch_identifier) return;
       toast.error(err instanceof Error ? err.message : "Failed to load batch details");
     } finally {
-      setDetailBusy(false);
+      if (expandedRef.current === batch.batch_identifier) setDetailBusy(false);
     }
   }
 

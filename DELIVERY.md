@@ -1,10 +1,10 @@
 # TrustGraph — Delivery Manifest (Stage 5 complete application)
 
-**Delivered:** 12 December 2026 · verified in the analysis sandbox (Linux,
-Python 3.12, Node 24). The authoritative project remains
-`C:\Users\DELL\Downloads\TrustGraph` — copy the contents of this folder back
-over it. Nothing outside `backend/` and `frontend/` was touched; no backups
-were deleted.
+**Delivered:** 12 December 2026 · re-verified in a clean Linux checkout
+(Python 3.12, Node 24). Nothing outside `backend/` and `frontend/` was touched
+by the Stage 5 delivery; no backups were deleted. See the root `README.md` for
+the permanent, portable project documentation — this file is the historical
+Stage 5 delivery manifest.
 
 ## What is verified
 
@@ -101,22 +101,37 @@ were deleted.
 - `frontend/dist/` — rebuildable via `npm run build` (excluded from the
   deliverable zip anyway).
 
-## How to run on Windows
+## How to run (portable — Linux, macOS, Windows)
 
-```powershell
-# Backend (from TrustGraph\backend)
-python -m venv .venv            # first time only
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt # first time only
+Prerequisites: Python 3.12+, Node.js 20+, npm 9+.
+
+```bash
+# Backend (from TrustGraph/backend)
+python -m venv .venv
+source .venv/bin/activate        # Windows PowerShell: .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 python -m uvicorn app.main:app --reload --port 8000
 
-# Frontend (second terminal, from TrustGraph\frontend)
-npm install        # first time only (package-lock.json included)
-npm run dev        # open http://localhost:5173
+# Frontend (second terminal, from TrustGraph/frontend)
+npm install                      # or: npm ci (package-lock.json is committed)
+npm run dev                      # open http://localhost:5173
+```
+
+The Vite dev server proxies `/api` to `http://localhost:8000`; the backend
+already allows the dev origin in CORS. Swagger UI is at
+<http://localhost:8000/docs>.
+
+Tests (portable — the test database goes to `backend/data-test/`, never your
+dev data):
+
+```bash
+cd backend && python -m pytest        # 225 tests
+cd frontend && npx tsc -b && npm run build
 ```
 
 Production build: `npm run build` → static files in `frontend/dist/`
-(set `VITE_API_BASE_URL` when the API is not behind the same origin).
+(set `VITE_API_BASE_URL` when the API is not behind the same origin — see
+`frontend/.env.example`).
 
 ## 10-minute demo script (uses only real sample data)
 

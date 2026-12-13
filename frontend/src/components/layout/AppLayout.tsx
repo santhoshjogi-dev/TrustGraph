@@ -96,8 +96,11 @@ export function AppLayout() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const toasts = useToasts();
-  const health = useApi(getHealth, []);
-  const reviewQueue = useApi(() => getReviewQueue({ limit: 1, decision_status: "pending" }), []);
+  // Re-fetch on every navigation: the layout never remounts, so without the
+  // location dep the pending-review badge and health pill would go stale
+  // after decisions are recorded elsewhere in the app.
+  const health = useApi(getHealth, [location.pathname]);
+  const reviewQueue = useApi(() => getReviewQueue({ limit: 1, decision_status: "pending" }), [location.pathname]);
   const pendingReviews = reviewQueue.data?.counts?.pending ?? 0;
   const { pref, setPref } = useTheme();
   const navigate = useNavigate();

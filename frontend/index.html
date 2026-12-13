@@ -18,9 +18,19 @@
       // The reference design is the dark "midnight" theme — dark is the
       // default unless the user explicitly chose light.
       (function () {
+        // "system" follows the OS preference, matching src/hooks/theme.tsx.
         try {
           var stored = localStorage.getItem("trustgraph.theme");
-          document.documentElement.dataset.theme = stored === "light" ? "light" : "dark";
+          var theme;
+          if (stored === "light" || stored === "dark") {
+            theme = stored;
+          } else if (stored === "system") {
+            theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          } else {
+            // The reference design is dark; dark is the default.
+            theme = "dark";
+          }
+          document.documentElement.dataset.theme = theme;
         } catch (error) {
           document.documentElement.dataset.theme = "dark";
         }

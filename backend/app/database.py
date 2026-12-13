@@ -37,9 +37,10 @@ no-op.
 """
 import json
 import logging
+import sqlite3
 from datetime import datetime, timezone
 
-from sqlalchemy import create_engine, insert, select, text
+from sqlalchemy import create_engine, event, insert, select, text
 from sqlalchemy import func
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
@@ -50,11 +51,32 @@ logger = logging.getLogger("trustgraph.database")
 # check_same_thread=False is required for SQLite because FastAPI may call
 # the ORM from different threads. When moving to PostgreSQL later, remove
 # the connect_args entry (it is SQLite-specific).
+#
+# SQLite concurrency hardening (prototype-safe, no schema change):
+# - busy_timeout makes a write wait for a competing writer instead of failing
+#   immediately with "database is locked" (the dashboard endpoint, matching
+#   runs and review decisions can overlap under real usage).
+# - journal_mode WAL lets readers proceed while a write transaction is open.
+# Both are no-ops for non-SQLite DATABASE_URLs and idempotent per connection.
 engine = create_engine(
     DATABASE_URL,
     connect_args={"check_same_thread": False},
     echo=False,
 )
+
+_SQLITE_BUSY_TIMEOUT_MS = 5000
+
+
+@event.listens_for(engine, "connect")
+def _configure_sqlite(dbapi_connection, _record) -> None:
+    """Apply SQLite pragmas on every new connection (skipped for other engines)."""
+    if DATABASE_URL.startswith("sqlite") and isinstance(dbapi_connection, sqlite3.Connection):
+        cursor = dbapi_connection.cursor()
+        try:
+            cursor.execute(f"PRAGMA busy_timeout = {_SQLITE_BUSY_TIMEOUT_MS}")
+            cursor.execute("PRAGMA journal_mode = WAL")
+        finally:
+            cursor.close()
 
 SessionLocal = sessionmaker(
     bind=engine,

@@ -4,7 +4,7 @@
  * graph) and every icon used across the shell and modules.
  */
 
-import { JSX } from "react";
+import type { JSX } from "react";
 
 interface IconProps {
   size?: number;
